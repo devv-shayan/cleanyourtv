@@ -140,13 +140,9 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
             rect.left = Math.max(rect.left, density);
             rect.right = Math.min(rect.right, parent.getWidth() - density);
             if (fixedBand) {
-                // mac_dock: a fixed container across the row, and the whole grid clipped to its sides so apps scroll
-                // in and out inside the dock instead of over its ends. The top and bottom stay open for magnified apps.
+                // mac_dock: a fixed container across the row; DockRecyclerView clips and fades the apps at its ends.
                 rect.left = sidePad;
                 rect.right = parent.getWidth() - sidePad;
-                if (parent.getClipBounds() == null) {
-                    parent.setClipBounds(new Rect((int) sidePad, -parent.getHeight(), parent.getWidth() - (int) sidePad, parent.getHeight() * 2));
-                }
             }
         }
         rect.bottom += namesRoom;

@@ -622,9 +622,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
         grid = findViewById(R.id.grid);
         if (macDock) {
-            // Magnified tiles reach past the grid's padding; DockDecoration clips the row at the band's ends instead.
+            // Magnified tiles reach past the grid's padding; DockRecyclerView clips and fades them at the band's ends.
             grid.setClipToPadding(false);
             grid.setClipChildren(false);
+            if (grid instanceof DockRecyclerView) ((DockRecyclerView) grid).setSideInset(22 * density, 70 * density);
         }
         rtlAppGrid = getResources().getBoolean(R.bool.rtl_app_grid);
         // Mirror only the app grid; the header and other locales keep their own layouts.
